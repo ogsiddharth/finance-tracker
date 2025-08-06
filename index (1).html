@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>💰 Personal Finance Tracker</title>
+
+  <!-- CSS yaha se shuru -->
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f0f2f5, #dfe9f3);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    form {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #28a745;
+      box-shadow: 0 0 5px #28a745;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 90%;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #28a745;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    tr:hover {
+      background: #e2f0d9;
+    }
+
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background: #c82333;
+    }
+
+    #total {
+      font-weight: bold;
+      margin-top: 15px;
+      background: #28a745;
+      color: white;
+      display: inline-block;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+  </style>
+  <!-- CSS yaha khatam -->
+</head>
+<body>
+
+  <h1>💰 Personal Finance Tracker</h1>
+
+  <form id="expenseForm">
+    <input type="text" id="name" placeholder="Expense Name" required>
+    <input type="number" id="amount" placeholder="Amount" required>
+    <input type="date" id="date" required>
+    <button type="submit">➕ Add Expense</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Expense Name</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="expenseTable"></tbody>
+  </table>
+
+  <div id="total">Total: ₹0</div>
+
+  <!-- JavaScript yaha se shuru -->
+  <script>
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    function renderTable() {
+      const table = document.getElementById("expenseTable");
+      table.innerHTML = "";
+      let total = 0;
+
+      expenses.forEach((exp, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${exp.name}</td>
+          <td>₹${exp.amount}</td>
+          <td>${exp.date}</td>
+          <td><button class="delete-btn" onclick="deleteExpense(${index})">Delete</button></td>
+        `;
+        table.appendChild(row);
+        total += parseFloat(exp.amount);
+      });
+
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+      localStorage.setItem("expenses", JSON.stringify(expenses));
+    }
+
+    function deleteExpense(index) {
+      expenses.splice(index, 1);
+      renderTable();
+    }
+
+    document.getElementById("expenseForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const amount = document.getElementById("amount").value;
+      const date = document.getElementById("date").value;
+
+      expenses.push({ name, amount, date });
+      renderTable();
+
+      document.getElementById("expenseForm").reset();
+    });
+
+    renderTable();
+  </script>
+  <!-- JavaScript yaha khatam -->
+
+</body>
+</html>
